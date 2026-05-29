@@ -265,7 +265,62 @@
             width: 40px;
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
         }
-    </style>
+    
+.stats-container {
+    position: fixed;
+    bottom: 60px;
+    right: 15px;
+    display: flex;
+    gap: 8px;
+    z-index: 9999;
+    transform: scale(0.9);
+}
+
+.views,
+#like-btn {
+    background: rgba(12, 12, 15, 0.9);
+    border: 1px solid rgba(235, 34, 42, 0.25);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    backdrop-filter: blur(10px);
+    font-size: 0.85rem;
+}
+
+#like-btn:disabled {
+    opacity: 0.6;
+}
+
+
+.stats-container{
+    position: fixed;
+    bottom: 12px;
+    right: 12px;
+    display:flex;
+    gap:6px;
+    z-index:99999;
+    transform: scale(0.75);
+    transform-origin: bottom right;
+}
+
+.views,#like-btn{
+    background: rgba(12,12,15,0.92);
+    border:1px solid rgba(235,34,42,0.25);
+    color:#fff;
+    padding:6px 10px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:0.8rem;
+}
+
+#like-btn:disabled{opacity:0.6;}
+
+</style>
 </head>
 <body>
 
@@ -327,7 +382,20 @@
                 </a>
             </div>
 
-            <div class="footer-credits">
+            
+<div class="stats-container">
+    <div class="views">
+        <i class="fa-solid fa-eye"></i>
+        <span id="view-count">2420</span>
+    </div>
+
+    <button id="like-btn">
+        <i class="fa-solid fa-heart"></i>
+        <span id="like-count">148</span>
+    </button>
+</div>
+
+<div class="footer-credits">
                 © 2026 Demoniceye
             </div>
         </div>
@@ -358,6 +426,32 @@
 
         document.addEventListener('click', startAudio);
         document.addEventListener('keydown', startAudio);
-    </script>
+    
+let views = parseInt(localStorage.getItem("profile_views") || "2420");
+views++;
+localStorage.setItem("profile_views", views);
+document.getElementById("view-count").textContent = views.toLocaleString();
+
+let likes = parseInt(localStorage.getItem("profile_likes") || "148");
+const likeBtn = document.getElementById("like-btn");
+const likeCount = document.getElementById("like-count");
+likeCount.textContent = likes;
+
+if(localStorage.getItem("profile_liked")){
+    likeBtn.classList.add("liked");
+    likeBtn.disabled = true;
+}
+
+likeBtn.addEventListener("click",()=>{
+    if(localStorage.getItem("profile_liked")) return;
+    likes++;
+    likeCount.textContent = likes;
+    localStorage.setItem("profile_likes", likes);
+    localStorage.setItem("profile_liked","true");
+    likeBtn.classList.add("liked");
+    likeBtn.disabled = true;
+});
+
+</script>
 </body>
 </html>
